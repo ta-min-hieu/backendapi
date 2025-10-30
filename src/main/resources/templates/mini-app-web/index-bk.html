@@ -1,0 +1,246 @@
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Lumitel MiniApp</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .font-app {
+            font-family: 'Poppins', sans-serif;
+            color: #3366ff;
+            text-transform: uppercase;
+            margin: 10px 0;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        #wrapper{
+            max-width: 430px !important;
+            margin: 0 auto;
+            background: #f3f4f6;
+            padding: 0 !important;
+        }
+
+        #logo-vt {
+            padding-bottom: 10px;
+            background-color: #fef100;
+            padding-top: 10px;
+            text-align: center;
+            height: 30px;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        }
+
+        .list-mini-app-title {
+            color: #438afe;
+            font-size: 1em;
+            text-transform: uppercase;
+            font-weight: 600;
+            background: #fff;
+            height: 50px;
+            align-items: center;
+            display: flex;
+            box-shadow: 0 2px 3px -1px #e2e2e2;
+            padding-left: 10px;
+            margin-bottom: 10px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .mini-app-row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .mini-app-col {
+            width: 20%;
+            box-sizing: border-box;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 500;
+        }
+
+        .mini-app-content {
+            width: 80%;
+            aspect-ratio: 1 / 1;
+            background-color: white;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            font-size: 12px !important;
+            display: flex;
+            flex-direction: column; /* 👈 Cột dọc */
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-app-image-wrapper {
+            width: 60%;
+            height: auto;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .mini-app-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mini-app-image-wrapper:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* mạnh hơn khi hover */
+        }
+
+        .mini-app-image-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(128, 128, 128, 0.3); /* màu xám mờ */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            border-radius: 50%; /* để lớp phủ cùng bo tròn */
+        }
+
+        .mini-app-image-wrapper:hover::after {
+            opacity: 1;
+        }
+
+        .mini-app-text {
+            font-size: 14px;
+            text-align: center;
+            color: #333;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+<div id="wrapper">
+    <div id="logo-vt" style="position: relative; height: 50px;">
+        <h1 class="font-app fw-bold" style="color: #0072BC; margin: 0; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);">MY LUMITEL</h1>
+        <span id="logout-icon" title="Sohoka" onclick="handleLogout()" style="cursor: pointer; font-size: 22px; position: absolute; right: 10px; top: 50%; transform: translateY(-50%);">⏻</span>
+    </div>
+    <div id="contents">
+        <div id="feature-app">
+            <div class="list-mini-app-title fw-bold font-app">Feature App</div>
+            <div id="feature-app-content" class="mini-app-row">
+                <div class="mini-app-col" th:each="app : ${featureApps}">
+                    <div class="mini-app-content mini-app-image-wrapper" th:attr="onclick=|openMiniApp('${app.id}', '${app.pId}')|">
+                        <img class="mini-app-image" th:src="${app.image}" style="width: 100%; height: auto;"/>
+                    </div>
+                    <p class="mini-app-text font-app" th:text="${app.title}"></p>
+                </div>
+            </div>
+        </div>
+        <div id="gamezone">
+            <div class="list-mini-app-title fw-bold font-app">Gamezone</div>
+            <div id="gamezone-content" class="mini-app-row" style="padding: 0 1%;">
+                <div class="mini-app-col" th:each="app : ${gamezones}">
+                    <div class="mini-app-content mini-app-image-wrapper" th:attr="onclick=|openMiniApp('${app.id}', '${app.pId}')|">
+                        <img class="mini-app-image" th:src="${app.image}" style="width: 100%; height: auto;"/>
+                    </div>
+                    <p class="mini-app-text font-app" th:text="${app.title}"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <th:block th:insert="./mini-app-web/login :: login-form"></th:block>
+    <th:block th:insert="./mini-app-web/forgot-password :: forgot-password-form"></th:block>
+    <th:block th:insert="./mini-app-web/register :: register-form"></th:block>
+
+    <script th:inline="javascript" type="text/javascript">
+        document.addEventListener('DOMContentLoaded', () => {
+            displayLogoutIcon();
+        });
+
+        async function openMiniApp(miniAppId, partnerId) {
+            console.log("miniAppId: ", miniAppId);
+            console.log("partnerId: ", partnerId);
+            try {
+                const formData = new FormData();
+                formData.append('miniAppId', miniAppId);
+                formData.append('partnerId', partnerId);
+
+                let openMiniAppUrl = [[${@environment.getProperty('domain.context-path')}]] + '/mini-app-web/open-mini-app';
+                console.log('openMiniAppUrl:', openMiniAppUrl);
+                const response = await fetch(openMiniAppUrl, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem("jwtTokenSA"),
+                    }
+                });
+
+                const result = await response.json();
+                console.log('openMiniAppUrl result:', result);
+
+                if(result.code != 200) {
+                    document.getElementById("loginModal").style.display = "block";
+                    return;
+                }
+
+                window.location.href = result.data;
+            } catch (error) {
+                console.error('openMiniAppUrl error:', error);
+            }
+        }
+
+        function togglePassword(inputS, iconS) {
+            const input = document.querySelector(inputS);
+            const icon = document.querySelector(iconS);
+
+            if (input.type === "password") {
+                console.log("if");
+                input.type = "text";
+                icon.textContent = "🙈"; // hoặc đổi icon fa-eye-slash nếu dùng FontAwesome
+            } else {
+                console.log("else");
+                input.type = "password";
+                icon.textContent = "👁️";
+            }
+        }
+
+        function validatePhone(phoneInputId) {
+            const phoneInput = document.getElementById(phoneInputId);
+            const phoneNumber = phoneInput.value.trim();
+            const pattern = /^[267][0-9]{7}$/;
+
+            if (!phoneNumber || !pattern.test(phoneNumber))
+                return false;
+
+            return true;
+        }
+
+        function displayLogoutIcon() {
+            let jwtTokenSA = localStorage.getItem("jwtTokenSA");
+            if(jwtTokenSA == null || jwtTokenSA == "")
+                document.getElementById('logout-icon').style.display = 'none';
+            else
+                document.getElementById('logout-icon').style.display = 'block';
+        }
+
+        function handleLogout() {
+            localStorage.setItem("jwtTokenSA", "");
+            displayLogoutIcon();
+        }
+    </script>
+</div>
+</body>
+</html>

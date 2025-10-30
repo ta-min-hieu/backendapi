@@ -1,0 +1,20 @@
+package com.ringme.superapp.api.service;
+
+public class MessageQueue {
+	
+		private String type;
+		private String from;
+		public String getType() {
+			return type;
+		}
+		public void setType(String type) {
+			this.type = type;
+		}
+		public String getFrom() {
+			return from;
+		}
+		public void setFrom(String from) {
+			this.from = from;
+		}
+}
+

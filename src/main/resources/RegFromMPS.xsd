@@ -1,0 +1,48 @@
+<xs:schema targetNamespace="http://ringme.com/lumitel/mps" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="chargeFee">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element type="xs:string" name="username"/>
+                <xs:element type="xs:string" name="password"/>
+                <xs:element type="xs:string" name="serviceid"/>
+                <xs:element type="xs:string" name="msisdn"/>
+                <xs:element type="xs:string" name="chargetime"/>
+                <xs:element type="xs:string" name="params"/>
+                <xs:element type="xs:string" name="mode"/>
+                <xs:element type="xs:string" name="amount"/>
+                <xs:element type="xs:string" name="transactionId"/>
+                <xs:element type="xs:string" name="subNew"/>
+                <xs:element type="xs:string" name="expireTime" minOccurs="0"/>
+                <xs:element type="xs:string" name="command" minOccurs="0" />
+                <xs:element type="xs:string" name="promotionCode" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="cancelFee">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element type="xs:string" name="username"/>
+                <xs:element type="xs:string" name="password"/>
+                <xs:element type="xs:string" name="serviceid"/>
+                <xs:element type="xs:string" name="msisdn"/>
+                <xs:element type="xs:string" name="chargetime"/>
+                <xs:element type="xs:string" name="params"/>
+                <xs:element type="xs:string" name="mode"/>
+                <xs:element type="xs:string" name="amount"/>
+                <xs:element type="xs:string" name="transactionId"/>
+                <xs:element type="xs:string" name="subNew"/>
+                <xs:element type="xs:string" name="expireTime" minOccurs="0"/>
+                <xs:element type="xs:string" name="command" minOccurs="0" />
+                <xs:element type="xs:string" name="promotionCode" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Respone">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="return" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
+

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{confirmOtp}"></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        * {
+            font-family: Nunito sans;
+            font-size: 16px;
+        }
+
+        .header-page { height: 124px;
+            background-color: #FFF200; display: flex; justify-content: center; align-items: center; box-shadow: 0 5px 18px rgba(0, 8, 25, 0.3);
+        }
+
+        header img {
+            height: 100px;
+        }
+
+        .footer-page {
+            height: 100px; background-color: #05081D; position: fixed; bottom: 0; width: 100%; display: flex; align-items: center;
+        }
+
+        .footer-box-content {
+            display: flex; justify-content: space-between; width: 100%; margin-left: 150px;
+        }
+
+        .footer-box-image {
+            height: 67px;
+        }
+
+        .footer-logo {
+            width: 100px;
+        }
+
+        .footer-box-content-image {
+            width: 255px; display: flex; justify-content: space-between;
+        }
+
+        .copyright {
+            color: #FFFFFF; display: flex; align-items: center; margin-right: 150px;
+        }
+
+        .payment-box {
+            max-width: 343px; background-color: #FFFFFF; border: 1px solid #F2F2F7; display: flex; justify-content: center; border-radius: 16px;
+        }
+
+        .payment-box-content {
+            max-width: 311px; padding-top: 40px; padding-bottom: 24px; display: flex; align-items: center; flex-direction: column;
+        }
+
+        @media (max-width: 850px) {
+            .header-page {
+                height: 80px;
+            }
+
+            header img {
+                height: 54px;
+            }
+
+            .footer-page {
+                height: 86px;
+            }
+
+            .footer-box-content {
+                margin-left: 16px;
+            }
+
+            .footer-box-image {
+                height: 54px;
+            }
+
+            .footer-logo {
+                width: 80.6px;
+            }
+
+            .footer-box-content-image {
+                width: 255px; margin-top: 16px; margin-bottom: 16px;
+            }
+
+            .copyright {
+                margin-right: 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .footer-page {
+                height: 111px;
+            }
+
+            .footer-box-content {
+                margin-left: 16px; flex-direction: column;
+            }
+
+            .footer-box-content-image {
+                width: 235.6px; height: 54px; margin-top: 16px; margin-bottom: 0px;
+            }
+        }
+    </style>
+</head>
+<body id="page-top">
+<div class="content">
+    <header class="header-page" id="header-page-lumitel">
+        <img th:src="${obj?.logo}">
+    </header>
+
+    <div class="wrapper">
+        <div layout:fragment="tab_content"></div>
+    </div>
+
+    <footer class="footer-page" id="footer-page-lumitel">
+        <div class="footer-box-content">
+            <div class="footer-box-content-image">
+                <div class="footer-box-image">
+                    <img th:src="${obj?.logo}" class="footer-logo">
+                </div>
+                <div style="color: #FFFFFF; width: 143px; display: flex; flex-direction: column; justify-content: center;">
+                    <span>MY LUMITEL</span>
+                    <span>Free entertainment</span>
+                </div>
+            </div>
+            <div class="copyright">© 2024 Lumitel Inc. All rights reserved.</div>
+        </div>
+    </footer>
+</div>
+
+<script th:inline="javascript">
+    $(document).ready(function() {
+        let displayLayout = [[${obj?.plain?.displayLayout}]];
+        console.log('displayLayout');
+        console.log('displayLayout|' + displayLayout);
+
+        if(displayLayout == 0) {
+            $('#header-page-lumitel').css('display', 'none');
+            $('#footer-page-lumitel').css('display', 'none');
+        }
+    });
+</script>
+
+<script layout:fragment="content_page_script" th:inline="javascript">
+</script>
+</body>
+</html>

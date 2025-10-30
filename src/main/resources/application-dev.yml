@@ -1,0 +1,59 @@
+lumitel:
+  redis:
+    cluster:
+      max-redirects: 2
+      nodes:
+        - 10.225.10.98:9271
+        - 10.225.10.99:9272
+        - 10.225.10.98:9271
+        - 10.225.10.99:9272
+    lettuce:
+      pool:
+        min-idle: 5
+        max-idle: 10
+        max-active: 8
+        max-wait: 1ms
+      shutdown-timeout: 100ms
+database:
+  superapp-cms:
+    datasource:
+      url: jdbc:mysql://10.225.10.82:3306/test_superapp_cms?useUnicode=yes&characterEncoding=UTF-8
+      driver-class-name: com.mysql.jdbc.Driver
+      username: test_superapp
+      password: Vtb@123465
+      hikari:
+        connectionTimeout: 30000 #30s
+        idleTimeout: 600000 #10 minutes
+        maxLifetime: 1800000 #30 minutes
+        minimumIdle: 10
+        maximumPoolSize: 5
+  superapp:
+    datasource:
+      url: jdbc:mysql://10.225.10.82:3306/test_superapp?useUnicode=yes&characterEncoding=UTF-8
+      driver-class-name: com.mysql.jdbc.Driver
+      username: test_superapp
+      password: Vtb@123465
+      hikari:
+        connectionTimeout: 30000 #30s
+        idleTimeout: 600000 #10 minutes
+        maxLifetime: 1800000 #30 minutes
+        minimumIdle: 10
+        maximumPoolSize: 5
+  video:
+    datasource:
+      url: jdbc:mysql://10.225.10.82:3306/test_superapp_video?useUnicode=yes&characterEncoding=UTF-8
+      driver-class-name: com.mysql.jdbc.Driver
+      username: test_superapp
+      password: Vtb@123465
+      hikari:
+        connectionTimeout: 30000 #30s
+        idleTimeout: 600000 #10 minutes
+        maxLifetime: 1800000 #30 minutes
+        minimumIdle: 10
+        maximumPoolSize: 5
+mongodb:
+  superapp:
+    uri: mongodb://superapp_test:Sa%402024Test@10.225.10.88:9017/superapp_test?authSource=superapp_test
+    dbname: superapp_test
+    user: superapp_test
+    pass: Sa@2024Test

@@ -1,0 +1,470 @@
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Lumitel MiniApp</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Quicksand&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            font-family: Nunito sans;
+            font-size: 16px;
+        }
+
+        .header-page { height: 124px;
+            background-color: #FFF200; display: flex; justify-content: center; align-items: center; box-shadow: 0 5px 18px rgba(0, 8, 25, 0.3);
+        }
+
+        header img {
+            height: 100px;
+        }
+
+        .footer-page {
+            height: 100px; background-color: #05081D; bottom: 0; width: 100%; display: flex; align-items: center;
+        }
+
+        .footer-box-content {
+            display: flex; justify-content: space-between; width: 100%; margin-left: 150px;
+        }
+
+        .footer-box-image {
+            height: 67px;
+        }
+
+        .footer-logo {
+            width: 100px;
+        }
+
+        .footer-box-content-image {
+            width: 255px; display: flex; justify-content: space-between;
+        }
+
+        .copyright {
+            color: #FFFFFF; display: flex; align-items: center; margin-top: 15px;
+        }
+
+        .payment-box {
+            max-width: 343px; background-color: #FFFFFF; border: 1px solid #F2F2F7; display: flex; justify-content: center; border-radius: 16px;
+        }
+
+        .payment-box-content {
+            max-width: 311px; padding-top: 40px; padding-bottom: 24px; display: flex; align-items: center; flex-direction: column;
+        }
+
+        /*@media (max-width: 850px) {*/
+        /*    .header-page {*/
+        /*        height: 80px;*/
+        /*    }*/
+
+        /*    header img {*/
+        /*        height: 54px;*/
+        /*    }*/
+
+        /*    .footer-page {*/
+        /*        height: 86px;*/
+        /*    }*/
+
+        /*    .footer-box-content {*/
+        /*        margin-left: 16px;*/
+        /*    }*/
+
+        /*    .footer-box-image {*/
+        /*        height: 54px;*/
+        /*    }*/
+
+        /*    .footer-logo {*/
+        /*        width: 80.6px;*/
+        /*    }*/
+
+        /*    .footer-box-content-image {*/
+        /*        width: 255px; margin-top: 16px; margin-bottom: 16px;*/
+        /*    }*/
+
+        /*    .copyright {*/
+        /*        margin-right: 16px;*/
+        /*    }*/
+        /*}*/
+
+        @media (max-width: 2000px) {
+            .footer-page {
+                height: 130px;
+            }
+
+            .footer-box-content {
+                margin-left: 16px; flex-direction: column;
+            }
+
+            .footer-box-content-image {
+                width: 235.6px; height: 54px; margin-top: 16px; margin-bottom: 0px;
+            }
+        }
+    </style>
+
+    <style>
+        .font-app {
+            font-family: 'Poppins', sans-serif;
+            color: #3366ff;
+            text-transform: uppercase;
+            margin: 10px 0;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        #wrapper{
+            max-width: 430px !important;
+            margin: 0 auto;
+            background: #f4f4f5;
+            padding: 0 !important;
+        }
+
+        #logo-vt {
+            padding-bottom: 10px;
+            background-color: #fef100;
+            padding-top: 10px;
+            text-align: center;
+            height: 88px;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+            background-image: url('https://cdn-my.lumitel.bi/cdn-media-01/payment/background/img/header-background.svg');
+            background-size: cover;        /* hoặc 'contain', tùy nhu cầu */
+            background-position: center;   /* căn giữa hình */
+            background-repeat: no-repeat;
+        }
+
+        .list-mini-app-title {
+            color: #438afe;
+            font-size: 1em;
+            text-transform: uppercase;
+            font-weight: 600;
+            background: #fff;
+            height: 50px;
+            align-items: center;
+            display: flex;
+            box-shadow: 0 2px 3px -1px #e2e2e2;
+            padding-left: 10px;
+            margin-bottom: 10px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .mini-app-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mini-app-col {
+            width: 20%;
+            box-sizing: border-box;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-weight: 500;
+        }
+
+        .mini-app-content {
+            width: 80%;
+            aspect-ratio: 1 / 1;
+            background-color: white;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            font-size: 12px !important;
+            display: flex;
+            flex-direction: column; /* 👈 Cột dọc */
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-app-image-wrapper {
+            width: 60%;
+            height: auto;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .mini-app-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mini-app-image-wrapper:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* mạnh hơn khi hover */
+        }
+
+        .mini-app-image-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(128, 128, 128, 0.3); /* màu xám mờ */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            border-radius: 50%; /* để lớp phủ cùng bo tròn */
+        }
+
+        .mini-app-image-wrapper:hover::after {
+            opacity: 1;
+        }
+
+        .mini-app-text {
+            font-size: 14px;
+            text-align: center;
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .feature-app {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 100%;
+            letter-spacing: 0;
+            margin: 16px;
+            color: #0E1123;
+        }
+
+        .mini-app-box {
+            width: 100%;
+            height: auto;              /* Hug (nội dung tự điều chỉnh) */
+            border-radius: 16px;       /* Radius */
+            border: 1px solid #F0EFEF;    /* Border 1px - màu có thể thay đổi */
+            display: flex;             /* Để áp dụng gap */
+            flex-direction: column;   /* Tuỳ bố cục, có thể là row */
+            gap: 10px;                 /* Khoảng cách giữa các phần tử con */
+            box-sizing: border-box;
+            background-color: #fff;
+            margin-bottom: 12px;
+            margin-left: 16px;
+            margin-right: 16px;
+            cursor: pointer;
+        }
+
+        .mini-app-box-content {
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            border-radius: 16px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .mini-app-box-content-image {
+            width: 100%;
+        }
+
+        .mini-app-box-content-title {
+            height: 24px;
+            align-items: end;
+            display: flex;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 100%;
+            letter-spacing: 0;
+            color: #0E1123;
+        }
+
+        #gamezone {
+            padding-bottom: 30px;
+        }
+
+        .gamezone-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-left: 16px;
+            margin-right: 16px;
+            cursor: pointer;
+        }
+
+        .gamezone-box {
+            width: 32%;
+            border: 1px solid #F0EFEF;
+            border-radius: 16px;
+            padding: 8px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .gamezone-box-image {
+            border-radius: 12px;
+        }
+
+        .gamezone-box-title {
+            height: 18px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 100%;
+            letter-spacing: 0;
+            color: #0E1123;
+            display: flex;
+            align-items: end;
+        }
+
+        #contents {
+            min-height: calc(100vh - 170px - 88px);
+        }
+    </style>
+</head>
+<body>
+<div id="wrapper">
+    <div id="logo-vt" style="position: relative;">
+        <img src="https://cdn-my.lumitel.bi/cdn-media-01/payment/background/img/logo-header.svg" style="margin-top: 30px;">
+        <span id="logout-icon" title="Sohoka" onclick="handleLogout()" style="cursor: pointer; font-size: 22px; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); margin-top: 20px;">
+            <img src="https://cdn-my.lumitel.bi/cdn-media-01/payment/background/img/logout.svg">
+        </span>
+<!--        <span id="logout-icon" title="Sohoka" onclick="handleLogout()" style="cursor: pointer; font-size: 22px; position: absolute; right: 10px; top: 50%; transform: translateY(-50%);">⏻</span>-->
+    </div>
+    <div id="contents">
+        <div id="feature-app">
+            <div class="feature-app">Feature App</div>
+            <div id="feature-app-content" class="mini-app-row">
+<!--                <div class="mini-app-box">-->
+<!--                    <div class="mini-app-box-content">-->
+<!--                        <img class="mini-app-box-content-image" src="https://cdn-my.lumitel.bi/cdn-media-01/payment/background/img/default-mini-app.svg">-->
+<!--                        <div class="mini-app-box-content-title">Music UAT</div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+                <div class="mini-app-box" th:each="app : ${featureApps}">
+                    <div class="mini-app-box-content" th:attr="onclick=|openMiniApp('${app.id}', '${app.pId}')|">
+                        <img th:if="${app.bannerWeb == null || app.bannerWeb == ''}" class="mini-app-box-content-image" src="https://cdn-my.lumitel.bi/cdn-media-01/payment/background/img/default-mini-app.svg">
+                        <img th:unless="${app.bannerWeb == null || app.bannerWeb == ''}" class="mini-app-box-content-image" th:src="${app.bannerWeb}">
+                        <div class="mini-app-box-content-title" th:text="${app.title}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="gamezone" th:if="${gamezones != null && gamezones.size() > 0}">
+            <div class="feature-app">Gamezone</div>
+            <div class="gamezone-content mini-app-row">
+<!--                <div class="gamezone-box">-->
+<!--                    <img class="gamezone-box-image" src="https://cdn-my.lumitel.bi/cdn-media-01/payment/background/img/test.svg">-->
+<!--                    <div class="gamezone-box-title">Zahabu</div>-->
+<!--                </div>-->
+                <div class="gamezone-box" th:each="app : ${gamezones}" th:attr="onclick=|openMiniApp('${app.id}', '${app.pId}')|">
+                    <img class="gamezone-box-image" th:src="${app.image}">
+                    <div class="gamezone-box-title" th:text="${app.title}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer-page" id="footer-page-lumitel">
+        <div class="footer-box-content">
+            <div class="footer-box-content-image">
+                <div class="footer-box-image">
+                    <img src="https://cdn-my.lumitel.bi/cdn-media-01/payment/background/img/logo.svg" class="footer-logo">
+                </div>
+                <div style="color: #FFFFFF; width: 143px; display: flex; flex-direction: column; justify-content: center;">
+                    <span>MY LUMITEL</span>
+                    <span>Free entertainment</span>
+                </div>
+            </div>
+            <div class="copyright">© 2024 Lumitel Inc. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <th:block th:insert="./mini-app-web/login :: login-form"></th:block>
+    <th:block th:insert="./mini-app-web/forgot-password :: forgot-password-form"></th:block>
+    <th:block th:insert="./mini-app-web/register :: register-form"></th:block>
+
+    <script th:inline="javascript" type="text/javascript">
+        document.addEventListener('DOMContentLoaded', () => {
+            displayLogoutIcon();
+        });
+
+        async function openMiniApp(miniAppId, partnerId) {
+            console.log("miniAppId: ", miniAppId);
+            console.log("partnerId: ", partnerId);
+            try {
+                const formData = new FormData();
+                formData.append('miniAppId', miniAppId);
+                formData.append('partnerId', partnerId);
+
+                let openMiniAppUrl = [[${@environment.getProperty('domain.context-path')}]] + '/mini-app-web/open-mini-app';
+                console.log('openMiniAppUrl:', openMiniAppUrl);
+                const response = await fetch(openMiniAppUrl, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem("jwtTokenSA"),
+                    }
+                });
+
+                const result = await response.json();
+                console.log('openMiniAppUrl result:', result);
+
+                if(result.code != 200) {
+                    document.getElementById("loginModal").style.display = "block";
+                    return;
+                }
+
+                window.location.href = result.data;
+            } catch (error) {
+                console.error('openMiniAppUrl error:', error);
+            }
+        }
+
+        function togglePassword(inputS, iconS) {
+            const input = document.querySelector(inputS);
+            const icon = document.querySelector(iconS);
+
+            if (input.type === "password") {
+                console.log("if");
+                input.type = "text";
+                icon.textContent = "🙈"; // hoặc đổi icon fa-eye-slash nếu dùng FontAwesome
+            } else {
+                console.log("else");
+                input.type = "password";
+                icon.textContent = "👁️";
+            }
+        }
+
+        function validatePhone(phoneInputId) {
+            const phoneInput = document.getElementById(phoneInputId);
+            const phoneNumber = phoneInput.value.trim();
+            const pattern = /^[267][0-9]{7}$/;
+
+            if (!phoneNumber || !pattern.test(phoneNumber))
+                return false;
+
+            return true;
+        }
+
+        function displayLogoutIcon() {
+            let jwtTokenSA = localStorage.getItem("jwtTokenSA");
+            if(jwtTokenSA == null || jwtTokenSA == "")
+                document.getElementById('logout-icon').style.display = 'none';
+            else
+                document.getElementById('logout-icon').style.display = 'block';
+        }
+
+        function handleLogout() {
+            localStorage.setItem("jwtTokenSA", "");
+            displayLogoutIcon();
+        }
+    </script>
+</div>
+</body>
+</html>

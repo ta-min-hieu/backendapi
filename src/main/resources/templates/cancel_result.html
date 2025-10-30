@@ -1,0 +1,51 @@
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Input OTP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .error{
+            color: red;
+        }
+        .tilte-otp{
+            font-width: 400;
+            font-size: 22px;
+            text-align: center;
+        }
+        .otp-contain{
+            float: left;
+            width: 100%;
+            position: relative;
+        }
+        input[type="text"] {
+            font: 15px/24px 'Muli', sans-serif;
+            color: #333;
+            width: 100%;
+            box-sizing: border-box;
+            letter-spacing: 1px;
+        }
+        .input-cl{
+            border: 0; padding: 7px 0; border-bottom: 1px solid #ccc;
+        }
+        :focus{outline: none}
+        .btnsend-cl{height: 33px;border-radius: 15px;border: none;width: 129px;color:#ffffff}
+        .btnsend-cl.active{height: 33px;border-radius: 15px;border: none;width: 129px;background: #F26522}
+        .input-cl ~ .focus-border{position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: #F26522; transition: 0.4s;}
+        .input-cl:focus ~ .focus-border{width: 100%; transition: 0.4s;}
+        .col-3{position: relative;}
+        .otp-sp{color: #F26522}
+        .col-4{text-align: center;padding-top: 28px}
+        .img-sucess{width: 150px}
+        #timeOtp{font-weight: bold}
+        #btnResend{display: none}
+        .col-5{line-height: 8px; padding-bottom: 30px}
+        .col-6{line-height: 18px;padding-bottom: 1px;}
+    </style>
+</head>
+<body>
+     <div class="col-4">
+                <img class="img-sucess" th:src="@{/images/Check.gif}" />
+                <p th:text="#{mps.cancel.success}">Congratulations successfully </p>
+         <a th:href="@{/v1/pack_mps/res(msisdn=${msisdn})}" type="button" th:text="#{mps.close}">Đóng</a>
+    </div>
+</body>
+</html>

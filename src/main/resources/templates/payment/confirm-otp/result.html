@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{payment/layout.html}">
+<head>
+</head>
+<body>
+<th:block layout:fragment="tab_content">
+    <th:block th:insert="component :: payment-box(${obj.img}, ${obj.iconName}, ${obj.iconDesc}, ${obj.btnName})"></th:block>
+</th:block>
+<script layout:fragment="content_page_script" th:inline="javascript">
+    function closeWindow() {
+        window.top.opener = null;
+        window.close();
+    }
+</script>
+</body>
+</html>

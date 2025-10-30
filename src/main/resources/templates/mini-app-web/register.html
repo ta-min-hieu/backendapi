@@ -1,0 +1,162 @@
+<th:block th:fragment="register-form">
+    <style>
+        #register-error,
+        #registerModal {
+            display: none;
+        }
+    </style>
+
+    <div id="registerModal" class="custom-modal">
+        <div class="custom-modal-content">
+            <span class="custom-close" onclick="closeRegisterModal()">&times;</span>
+            <h2 id="register-title">Iyandikishe konti</h2>
+            <form id="register-form" onsubmit="return false;" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Inomero y’itelefone <span style="color: red;">*</span></label>
+                    <div style="display: flex; align-items: center; margin-top: 5px;">
+                        <span class="phone-code">+257</span>
+                        <input type="tel" name="username" id="register-phone" placeholder="61234567" pattern="[267][0-9]{7}" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="position: relative;">
+                    <label>Izina ryuzuye <span style="color: red;">*</span></label>
+                    <input type="text" name="name" placeholder="Izina ryuzuye" required style="margin-top: 5px;">
+                </div>
+
+                <div class="form-group" style="position: relative;">
+                    <label>Ijambo ry'ibanga <span style="color: red;">*</span></label>
+                    <div style="margin-top: 5px;">
+                        <input type="password" name="password_web" class="register-new-password" id="register-new-password" placeholder="Ijambo ry'ibanga" required>
+                        <span class="register-new-toggle-password" onclick="togglePassword('.register-new-password', '.register-new-toggle-password')" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); cursor: pointer; margin-top: 8px;">👁️</span>
+                    </div>
+                </div>
+
+                <div class="form-group" style="position: relative;">
+                    <label>Andika izina ry'ibanga ubwa kabiri <span style="color: red;">*</span></label>
+                    <div style="margin-top: 5px;">
+                        <input type="password" name="rePassword_web" class="re-register-new-password" id="re-register-new-password" placeholder="Andika izina ry'ibanga ubwa kabiri" required>
+                        <span class="re-register-new-toggle-password" onclick="togglePassword('.re-register-new-password', '.re-register-new-toggle-password')" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); cursor: pointer; margin-top: 8px;">👁️</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Ijambo ry’ibanga (OTP) <span style="color: red;">*</span></label>
+                    <div style="display: flex; margin-top: 5px;">
+                        <input type="text" name="otp" placeholder="Shiramwo kode yemeza" required style="flex: 1;">
+                        <button type="button" onclick="sendOtpRegister()" style="margin-left: 10px;">Rungika kode</button>
+                    </div>
+                </div>
+
+                <p id="register-error" style="color: red;">Ijambo ry'ibanga ntirihuye</p>
+                <button class="btn-login" id="register-submit-form">Kwemeza</button>
+            </form>
+        </div>
+    </div>
+    <script th:inline="javascript">
+        function showRegisterModal() {
+            document.getElementById('registerModal').style.display = 'block';
+            closeLoginModal();
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').style.display = 'none';
+        }
+
+        document.getElementById('register-form').addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+            console.log("formData: ", formData);
+            // Chuyển FormData thành object
+            const data = Object.fromEntries(formData.entries());
+            data.username = "+257" + data.username;
+
+            formData.set("username", data.username);
+            console.log('Login data:', data);
+
+            try {
+                const newPassword = document.getElementById("register-new-password").value;
+                const reNewPassword = document.getElementById("re-register-new-password").value;
+
+                if(newPassword !== reNewPassword) {
+                    displayRegisterError('flex', 'red', 'Ijambo ry\'ibanga ntirihuye');
+                    return;
+                }
+
+                let fotgotPasswordUrl = [[${@environment.getProperty('domain.context-path')}]] + '/mini-app-web-cli/register';
+                console.log('Forgot password url:', fotgotPasswordUrl);
+                const response = await fetch(fotgotPasswordUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                console.log('Forgot password result:', result);
+
+                if(result.code != 200) {
+                    displayRegisterError('flex', 'red', result.message);
+                    return;
+                }
+
+                displayRegisterError('flex', 'red', '');
+                document.getElementById("loginModal").style.display = "none";
+
+                Swal.fire("Guhindura ijambo ry'ibanga vyagenze neza!", "", "success");
+                closeRegisterModal();
+            } catch (error) {
+                console.error('Login error:', error);
+            }
+        });
+
+        async function sendOtpRegister() {
+            try {
+                if(!validatePhone("register-phone")) {
+                    displayRegisterError('flex', 'red', "Inomero ya terefone siyo iy'ukuri");
+                    return;
+                }
+
+                const msisdn = "+257" + document.getElementById("register-phone").value;
+
+                const formData = new FormData();
+                formData.set("msisdn", msisdn);
+                formData.set("type", 1);
+
+                let sendOtpUrl = [[${@environment.getProperty('domain.context-path')}]] + '/genotp/mini-app-web';
+                console.log('sendOtpUrl:', sendOtpUrl);
+                const response = await fetch(sendOtpUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                console.log('sendOtp result:', result);
+                let code = result.code;
+
+                if(code != 200) {
+                    if(code == 404)
+                        displayRegisterError('flex', 'red', "Umukoresha ntahari");
+                    else
+                        displayRegisterError('flex', 'red', "Habaye ikosa mu bikorwa");
+
+                    document.getElementById("register-submit-form").style.display = "none";
+                    return;
+                }
+
+                displayRegisterError('flex', 'green', "Kode ya OTP yararungitswe");
+                document.getElementById("register-submit-form").style.display = "block";
+            } catch (error) {
+                console.error('Send otp error:', error);
+            }
+        }
+
+        function displayRegisterError(display, color, text) {
+            const errorElement = document.getElementById("register-error");
+
+            errorElement.style.display = display;
+            errorElement.innerText = text;
+            errorElement.style.color = color;
+        }
+    </script>
+</th:block>

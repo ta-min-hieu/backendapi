@@ -1,0 +1,192 @@
+<th:block th:fragment="login-form">
+    <style>
+        .custom-modal {
+            display: block;
+            position: fixed;
+            z-index: 5;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            overflow: auto;
+        }
+        .custom-modal-content {
+            background: #fff;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 380px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .custom-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #aaa;
+        }
+        .custom-close:hover {
+            color: #000;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        input[type="tel"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 10px;
+            background-color: orange;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+        .btn-login:hover {
+            background-color: darkorange;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        .modal-actions button {
+            background-color: transparent;
+            border: none;
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+        .modal-actions button:hover {
+            color: #0056b3;
+        }
+
+        .phone-code {
+            margin-right: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            height: 38.86px;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            background: #eee;
+        }
+
+        #login-error,
+        #reset-error {
+            color: red;
+            display: none;
+            justify-content: center;
+        }
+
+        .swal2-popup.swal2-modal.swal2-icon-success.swal2-show {
+            max-width: 400px !important;
+            overflow-y: auto !important;
+        }
+
+        #loginModal {
+            display: none;
+        }
+
+        #swal2-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+        }
+    </style>
+
+    <div id="loginModal" class="custom-modal">
+        <div class="custom-modal-content">
+            <span class="custom-close" onclick="closeLoginModal()">&times;</span>
+            <h2>Kwinjira</h2>
+            <form id="login-form" onsubmit="return false;" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Inomero y’itelefone <span style="color: red;">*</span></label>
+                    <div style="display: flex; align-items: center; margin-top: 5px;">
+                        <span class="phone-code">+257</span>
+                        <input type="tel" name="username" id="phone" placeholder="61234567" pattern="[267][0-9]{7}" required>
+                    </div>
+                </div>
+                <div class="form-group" style="position: relative;">
+                    <label>Ijambo ry'ibanga <span style="color: red;">*</span></label>
+                    <div style="margin-top: 5px;">
+                        <input type="password" name="password" class="password" placeholder="Shiramwo akajambobanga" required>
+                        <span class="toggle-password" onclick="togglePassword('.password', '.toggle-password')" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); cursor: pointer; margin-top: 8px;">👁️</span>
+                    </div>
+                </div>
+                <p id="login-error">Nimero y’umukoresha canke ijambo ry'ibanga ntibihuye</p>
+                <button class="btn-login">Kwinjira</button>
+                <div class="modal-actions">
+                    <button type="button" onclick="showResetModal()">Mwibagiye akajambobanga?</button>
+                    <button type="button" onclick="showRegisterModal()">Iyandikishe hano</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script th:inline="javascript">
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        document.getElementById('login-form').addEventListener('submit', async function (event) {
+            event.preventDefault(); // Ngăn form reload trang
+
+            const form = event.target;
+            const formData = new FormData(form);
+            console.log("formData: ", formData);
+            // Chuyển FormData thành object
+            const data = Object.fromEntries(formData.entries());
+            data.username = "+257" + data.username;
+
+            formData.set("username", data.username);
+            console.log('Login data:', data);
+
+            try {
+                let loginUrl = [[${@environment.getProperty('domain.context-path')}]] + '/mini-app-web-cli/login';
+                console.log('Login url:', loginUrl);
+                const response = await fetch(loginUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                console.log('Login result:', result);
+
+                if(result.code != 200) {
+                    document.getElementById("login-error").style.display = "flex";
+                    return;
+                }
+
+                let jwtTokenSA = result.data;
+                localStorage.setItem("jwtTokenSA", jwtTokenSA);
+                console.log('JWT token SA: ', localStorage.getItem("jwtTokenSA"));
+                document.getElementById("login-error").style.display = "none";
+                document.getElementById("loginModal").style.display = "none";
+
+                Swal.fire("Kwinjira byagenze neza!", "", "success");
+                displayLogoutIcon();
+            } catch (error) {
+                console.error('Login error:', error);
+            }
+        });
+    </script>
+</th:block>

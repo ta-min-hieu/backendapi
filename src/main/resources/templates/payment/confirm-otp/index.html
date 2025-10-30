@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{payment/layout.html}">
+<head>
+    <style>
+        .otp-container h2 {
+            margin-bottom: 20px;
+        }
+
+        .otp-input {
+            width: 54.33px;
+            height: 48px;
+            font-size: 24px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin: 0 5px;
+        }
+
+        @media (max-width: 850px) {
+            .otp-input {
+                width: 41.83px;
+                height: 40px;
+                font-size: 24px;
+                text-align: center;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                margin: 0 5px;
+            }
+        }
+
+        .otp-input:focus {
+            border-color: #0072BC;
+            outline: none;
+        }
+
+        .disable-btn {
+            background-color: #DFE1E6;
+            color: linear-gradient(90deg, #7F7F7F 40%, #3D3D3D 50%);
+        }
+
+        .undisable-btn {
+            background-color: #FFF200;
+            color: #0072BC;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<th:block layout:fragment="tab_content">
+    <div style="background-color: #FBFCFE; display: flex; justify-content: center; align-items: center; height: calc(100vh - 224px);">
+        <div class="payment-box">
+            <div class="payment-box-content">
+                <div style="font-size: 24px; font-family: Quicksand; font-weight: 700; line-height: 32px; margin-bottom: 16px;" th:text="${obj.iconName}"></div>
+                <div style="height: 40px; line-height: 20px; font-weight: 400; font-family: Quicksand; color: #7A869A; text-align: center; margin-bottom: 24px; display: flex; flex-direction: column;">
+                    <span>[[${obj.iconDesc}]]</span>
+                    <span><span style="font-weight: 700" th:text="${obj.userPhone}"></span></span>
+                </div>
+                <div>
+                    <form th:action="@{/charging-service}" id="otpForm" method="POST" class="needs-validation mt-1" autocomplete="off" th:object="${obj}">
+                        <input id="partnerId" name="partnerId" th:value="*{partnerId}" hidden="hidden">
+                        <input id="data" name="data" th:value="*{data}" hidden="hidden">
+                        <input id="lang" name="lang" th:value="*{lang}" hidden="hidden">
+                        <div style="display: flex; justify-content: center; margin-bottom: 24px;">
+                            <input type="text" class="otp-input" name="otp1" maxlength="1" oninput="moveToNext(this, 'otp2')" onkeydown="handleBackspace(this, 'otp1')" id="otp1" required inputmode="numeric">
+                            <input type="text" class="otp-input" name="otp2" maxlength="1" oninput="moveToNext(this, 'otp3')" onkeydown="handleBackspace(this, 'otp1')" id="otp2" required inputmode="numeric">
+                            <input type="text" class="otp-input" name="otp3" maxlength="1" oninput="moveToNext(this, 'otp4')" onkeydown="handleBackspace(this, 'otp2')" id="otp3" required inputmode="numeric">
+                            <input type="text" class="otp-input" name="otp4" maxlength="1" oninput="moveToNext(this, 'otp5')" onkeydown="handleBackspace(this, 'otp3')" id="otp4" required inputmode="numeric">
+                            <input type="text" class="otp-input" name="otp5" maxlength="1" oninput="moveToNext(this, 'otp6')" onkeydown="handleBackspace(this, 'otp4')" id="otp5" required inputmode="numeric">
+                            <input type="text" class="otp-input" name="otp6" maxlength="1" oninput="moveToNext(this, null)" onkeydown="handleBackspace(this, 'otp5')" id="otp6" required inputmode="numeric">
+                        </div>
+                        <button id="submitBtn" type="submit" class="disable-btn" style="width: 100%; height: 44px; border-radius: 8px; margin-bottom: 16px; line-height: 21px; font-weight: 700; font-family: Quicksand; display: flex; justify-content: center; align-items: center; border: 0px;" th:text="${obj.btnName}" disabled></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+</body>
+<script lang="javascript" layout:fragment="content_page_script">
+    $(document).ready(function() {
+        $('#otpForm').on('submit', function(event) {
+            event.preventDefault();
+
+            $("#submitBtn").addClass("disable-btn");
+            $("#submitBtn").removeClass("undisable-btn");
+            $("#submitBtn").prop("disabled", true);
+
+            this.submit();
+        });
+    });
+
+    function moveToNext(current, nextFieldID) {
+        if (!/^\d+$/.test(current.value))
+            current.value = '';
+
+        if (current.value.length >= current.maxLength) {
+            if (nextFieldID)
+                document.getElementById(nextFieldID).focus();
+            else
+                current.blur();
+        }
+        submitBtnHandler();
+    }
+
+    function handleBackspace(current, prevFieldID) {
+        if (event.key === 'Backspace' || event.key === 'Delete') {
+            if (current.value === '') {
+                if (prevFieldID) {
+                    let prevField = document.getElementById(prevFieldID);
+                    prevField.focus();
+                    prevField.value = ''; // Xóa giá trị của ô trước đó
+                    clearNextFields(current); // Xóa các ô phía sau
+                }
+            } else {
+                current.value = ''; // Xóa giá trị hiện tại
+                clearNextFields(current); // Xóa các ô phía sau
+            }
+        }
+        submitBtnHandler();
+    }
+
+    function clearNextFields(current) {
+        let nextField = current.nextElementSibling;
+        while (nextField) {
+            nextField.value = ''; // Xóa giá trị của các ô phía sau
+            nextField = nextField.nextElementSibling;
+        }
+    }
+
+    function submitBtnHandler() {
+        let otp1 = $("#otp1").val();
+        let otp2 = $("#otp2").val();
+        let otp3 = $("#otp3").val();
+        let otp4 = $("#otp4").val();
+        let otp5 = $("#otp5").val();
+        let otp6 = $("#otp6").val();
+
+        if(isNotBlank(otp1) && isNotBlank(otp2) && isNotBlank(otp3) && isNotBlank(otp4) && isNotBlank(otp5) && isNotBlank(otp6)) {
+            $("#submitBtn").addClass("undisable-btn");
+            $("#submitBtn").removeClass("disable-btn");
+            $("#submitBtn").prop("disabled", false);
+        } else {
+            $("#submitBtn").addClass("disable-btn");
+            $("#submitBtn").removeClass("undisable-btn");
+            $("#submitBtn").prop("disabled", true);
+        }
+    }
+
+    function isNotBlank(value) {
+        if(value == null || value == '')
+            return false;
+        return true;
+    }
+
+    $("#resend").click(function() {
+        // TODO call api resend
+    });
+</script>
+</html>
